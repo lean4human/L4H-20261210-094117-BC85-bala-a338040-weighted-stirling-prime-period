@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094117-BC85-bala-a338040-weighted-stirling-prime-period",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define the OEIS A338040 sequence by its finite formula\n\n$$\na(n)=\\sum_{j=0}^{n}4^j j^n\\,j!\\,S(n,j),\n$$\n\nwhere $S(n,j)$ is the Stirling number of the second kind. Is it true that for every prime $p$ and every integer $n\\ge 1$,\n\n$$\na(n+p-1)\\equiv a(n)\\pmod p?\n$$\n\nEquivalently, the sequence of residues modulo $p$ is purely periodic from index $1$, with $p-1$ as a period. A period may be any positive shift preserving all terms.",
+          "title": "Bala’s prime-period conjecture for OEIS A338040",
+          "value": "The conjecture gives a uniform periodicity law for the residues of a weighted Stirling-number sum at every prime modulus, starting with the first positive index."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，按 OEIS A338040 的有限和公式定义数列\n\n$$\na(n)=\\sum_{j=0}^{n}4^j j^n\\,j!\\,S(n,j),\n$$\n\n其中 $S(n,j)$ 为第二类斯特林数。是否对每个素数 $p$ 及每个满足 $n\\ge 1$ 的整数 $n$，均有\n\n$$\na(n+p-1)\\equiv a(n)\\pmod p?\n$$\n\n等价地，数列模 $p$ 的余数从下标 $1$ 开始纯周期，且 $p-1$ 是该数列的一个周期。这里的周期可以是任何保持各项不变的正整数平移量。",
+          "title": "Bala 关于 OEIS A338040 的素数模周期猜想",
+          "value": "该猜想给出了加权斯特林数之和在所有素数模数下的统一周期规律，周期性从第一个正下标即成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A338040, COMMENTS, second paragraph beginning “Conjecture: Let p be prime.”, attributed to Peter Bala, 31 May 2022. The first FORMULA paragraph defines a(n) by the finite Stirling sum.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture on 31 May 2022. Vaclav Kotesovec contributed the sequence entry in 2020. The TrureTuring team formalized and proved the complete prime-period congruence for A338040 in D5.S1.Recurrence.Periodic.WeightedStirlingPowerPrimePeriod.bala_conjecture at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "ce6cf8c4d37171f2068bf3a081b8b9a79c96f873",
+        "sha256": "6f21f48ebdbb101ae06eb1e1437c5ac258b88528510952e15f0e79538b108829"
+      },
+      "state": "preparing",
+      "target_digest": "27119918aa30e046dfe387be4678cf28fdbd795d5d6f531e8cfcf873b73784ff"
+    }
+  }
 }
