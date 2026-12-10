@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, define the OEIS A338040 sequence by its finite formula\n\n$$\na(n)=\\sum_{j=0}^{n}4^j j^n\\,j!\\,S(n,j),\n$$\n\nwhere $S(n,j)$ is the Stirling number of the second kind.",
+      "id": "finite-sum",
+      "lean_fragment": "def a338040WeightedStirling (n : ℕ) : ℕ :=\n  ∑ j ∈ range (n + 1), 4 ^ j * j ^ n * j.factorial * Nat.stirlingSecond n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime $p$ and every integer $n\\ge 1$,",
+      "id": "prime-and-positive-index",
+      "lean_fragment": "∀ (p : ℕ), p.Prime → ∀ (n : ℕ), 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n+p-1)\\equiv a(n)\\pmod p?\n$$\n\nEquivalently, the sequence of residues modulo $p$ is purely periodic from index $1$, with $p-1$ as a period. A period may be any positive shift preserving all terms.",
+      "id": "period-congruence",
+      "lean_fragment": "(a338040WeightedStirling (n + (p - 1)) : ZMod p) = a338040WeightedStirling n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite sum is over the integers $0\\le j\\le n$, and its values are natural numbers. The modulus $p$ is prime, and the congruence is required for all positive indices $n$.",
+      "id": "sum-domain-and-assumptions",
+      "lean_fragment": "def a338040WeightedStirling (n : ℕ) : ℕ :=\n  ∑ j ∈ range (n + 1), 4 ^ j * j ^ n * j.factorial * Nat.stirlingSecond n j\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), p.Prime → ∀ (n : ℕ), 1 ≤ n →\n    (a338040WeightedStirling (n + (p - 1)) : ZMod p) = a338040WeightedStirling n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce6cf8c4d37171f2068bf3a081b8b9a79c96f873",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines the sequence by the OEIS finite sum and states the period p − 1 as an equality in ZMod p for each prime and every positive index. The fixed upstream theorem bala_conjecture proves this assertion for the same finite sum.",
+      "credit": "Peter Bala posed the conjecture in the second COMMENTS paragraph on 31 May 2022. The OEIS entry is credited to Vaclav Kotesovec on 8 October 2020. TrureTuring provides the formal proof in its fixed bala_conjecture declaration.",
+      "motivation": "The finite formula for OEIS A338040 combines powers, factorials and Stirling numbers of the second kind. Bala asks whether a single specified shift for each prime preserves all positive-index residues.",
+      "statement": "For each nonnegative integer $n$, define the OEIS A338040 sequence by its finite formula\n\n$$\na(n)=\\sum_{j=0}^{n}4^j j^n\\,j!\\,S(n,j),\n$$\n\nwhere $S(n,j)$ is the Stirling number of the second kind. Is it true that for every prime $p$ and every integer $n\\ge 1$,\n\n$$\na(n+p-1)\\equiv a(n)\\pmod p?\n$$\n\nEquivalently, the sequence of residues modulo $p$ is purely periodic from index $1$, with $p-1$ as a period. A period may be any positive shift preserving all terms.",
+      "title": "Bala’s prime-period conjecture for OEIS A338040"
+    },
+    "zh": {
+      "contribution": "Lean 目标按 OEIS 的有限和定义数列，在 ZMod p 中用等式表达 p − 1 从第一项正下标起是一个周期。固定上游声明 bala_conjecture 证明了由同一有限和给出的该命题。",
+      "credit": "Peter Bala 于 2022 年 5 月 31 日在 OEIS 评论栏第二段提出猜想。数列条目署名 Vaclav Kotesovec，日期为 2020 年 10 月 8 日。形式化证明见 TrureTuring 固定版本的 bala_conjecture 声明。",
+      "motivation": "OEIS A338040 的有限和结合了幂、阶乘和第二类斯特林数。Bala 问的是对每个素数，指定的平移量是否保持全部正下标项的余数。",
+      "statement": "对每个非负整数 $n$，按 OEIS A338040 的有限和公式定义数列\n\n$$\na(n)=\\sum_{j=0}^{n}4^j j^n\\,j!\\,S(n,j),\n$$\n\n其中 $S(n,j)$ 为第二类斯特林数。是否对每个素数 $p$ 及每个满足 $n\\ge 1$ 的整数 $n$，均有\n\n$$\na(n+p-1)\\equiv a(n)\\pmod p?\n$$\n\n等价地，数列模 $p$ 的余数从下标 $1$ 开始纯周期，且 $p-1$ 是该数列的一个周期。这里的周期可以是任何保持各项不变的正整数平移量。",
+      "title": "Bala 关于 OEIS A338040 的素数模周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094117-BC85-bala-a338040-weighted-stirling-prime-period",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the defining sum has just j = 0 and gives a(0) = 1, as in the entry. The periodicity starts at n = 1 and includes p = 2 with the positive shift 1.",
+    "correspondence": {
+      "conclusion": "The equality of natural casts in ZMod p compares a(n + (p − 1)) with a(n), expressing the required congruence. Since p is prime, p − 1 is positive and defines a period from index 1.",
+      "correspondence": "The termwise definition in frozen Target.lean lines 5–6 matches FORMULA paragraph 1. Its hypotheses and equality in lines 8–10 recover the complete universal assertion in COMMENTS paragraph 2.",
+      "definitions": "The summation range is 0 ≤ j ≤ n, and the natural-valued summand is 4^j j^n j! S(n,j). Finset.range (n + 1), Nat.factorial, and Nat.stirlingSecond encode the inclusive range and each factor.",
+      "hypotheses": "The Lean proposition quantifies p and n over natural numbers with p.Prime and 1 ≤ n. These are exactly the prime modulus and positive indices of the OEIS comment.",
+      "reviewer": "site-review-0DLcsoGkUOESK_7Hqc53eun_I2NUNycC002mxcs9BAg",
+      "scope": "A period is a positive shift preserving all the indexed terms. The OEIS example modulo 7 illustrates the same universal conjecture. The target uses the entry’s finite formula to identify the sequence.",
+      "source_statement": "OEIS A338040, COMMENTS paragraph 2, asks for period p − 1 of the residues modulo every prime p for n ≥ 1. FORMULA paragraph 1 specifies the finite sum that defines the underlying sequence."
+    },
+    "dependencies": "The frozen target imports Mathlib for the finite range and sum, natural factorial and Stirling number, primality, and ZMod. The upstream declaration is the separate proof reference.",
+    "domains": "The sequence and summation use natural numbers, including n = 0 for the definition and j = 0 in the sum. The congruence uses prime natural moduli and strictly positive natural indices.",
+    "nonvacuity": "For example, p = 2 and n = 1 satisfy both hypotheses. For every prime modulus every positive index is included, and the residue ring has positive modulus.",
+    "preparer": "site-publication-ce6cf8c4d37171f2068bf3a081b8b9a79c96f873",
+    "reviewer": "site-review-0DLcsoGkUOESK_7Hqc53eun_I2NUNycC002mxcs9BAg",
+    "source_sha256": "6f21f48ebdbb101ae06eb1e1437c5ac258b88528510952e15f0e79538b108829",
+    "target_digest": "27119918aa30e046dfe387be4678cf28fdbd795d5d6f531e8cfcf873b73784ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A338040, COMMENTS, second paragraph beginning “Conjecture: Let p be prime.”, attributed to Peter Bala, 31 May 2022. The first FORMULA paragraph defines a(n) by the finite Stirling sum.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture on 31 May 2022. Vaclav Kotesovec contributed the sequence entry in 2020. The TrureTuring team formalized and proved the complete prime-period congruence for A338040 in D5.S1.Recurrence.Periodic.WeightedStirlingPowerPrimePeriod.bala_conjecture at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "ce6cf8c4d37171f2068bf3a081b8b9a79c96f873",
+    "sha256": "6f21f48ebdbb101ae06eb1e1437c5ac258b88528510952e15f0e79538b108829"
+  },
+  "source_digest": "6f21f48ebdbb101ae06eb1e1437c5ac258b88528510952e15f0e79538b108829",
+  "sources": {
+    "README.md": {
+      "sha256": "6f21f48ebdbb101ae06eb1e1437c5ac258b88528510952e15f0e79538b108829"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef a338040WeightedStirling (n : ℕ) : ℕ :=\n  ∑ j ∈ range (n + 1), 4 ^ j * j ^ n * j.factorial * Nat.stirlingSecond n j\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), p.Prime → ∀ (n : ℕ), 1 ≤ n →\n    (a338040WeightedStirling (n + (p - 1)) : ZMod p) = a338040WeightedStirling n\n",
+    "state": "preparing",
+    "target_digest": "27119918aa30e046dfe387be4678cf28fdbd795d5d6f531e8cfcf873b73784ff"
+  },
+  "target_id": "proposition"
+}

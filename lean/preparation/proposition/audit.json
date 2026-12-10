@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When n = 0 the sum retains j = 0. Lean’s natural powers, factorial and Stirling number give a(0) = 1, matching the first listed value.",
+      "clause": "finite-sum",
+      "conclusion": "The expression yields a natural a(n) by summing the four-factor product over Finset.range (n + 1).",
+      "definitions": "Each term carries 4^j, j^n, the factorial of j, and the second-kind Stirling number with arguments n and j in that order.",
+      "dependencies": "Mathlib provides the natural factorial, Nat.stirlingSecond, the finite range and the finite sum used in the frozen definition.",
+      "hypotheses": "The finite sum uses a nonnegative index n. Primality and positivity of n enter the periodicity proposition separately.",
+      "nonvacuity": "The index range contains j = 0 for each n and has n + 1 terms, giving a defined value throughout the stated domain.",
+      "quantifiers": "The definition applies to every natural number n. The sum covers every natural j from 0 through n, as in the source formula.",
+      "scope_and_credit": "The summation is the first FORMULA paragraph of the A338040 entry, credited to Vaclav Kotesovec. Bala’s separate COMMENTS paragraph supplies the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed modulus and index, p = 2 and n = 1, are both covered. The positive-index hypothesis restricts the period assertion to the range starting at 1.",
+      "clause": "prime-and-positive-index",
+      "conclusion": "These universal hypotheses govern the residue equality at n and n + (p − 1) for the same prime p and the same index n.",
+      "definitions": "Nat.Prime supplies the standard prime predicate. The inequality 1 ≤ n represents the positive portion of the offset-zero sequence.",
+      "dependencies": "Mathlib supplies Nat.Prime, the natural order, and the arithmetic needed to express the offset and index bound.",
+      "hypotheses": "The only theorem hypotheses are p.Prime and 1 ≤ n. Every positive integer index in either translation belongs to the natural domain used in Lean.",
+      "nonvacuity": "Primality holds for 2 and 1 ≤ 1, so the hypotheses have joint instances. Every prime can be paired with each positive index.",
+      "quantifiers": "For each natural p with p.Prime, the target takes every natural n with 1 ≤ n, matching the reading of the original COMMENTS sentence.",
+      "scope_and_credit": "The choice of prime moduli and the positive starting index come directly from Peter Bala’s 31 May 2022 comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p = 2 the equality compares consecutive terms at each positive n. At n = 1 it compares the terms with indices p and 1.",
+      "clause": "period-congruence",
+      "conclusion": "The target states a(n + (p − 1)) ≡ a(n) modulo p for every positive index. This is precisely preservation by the specified shift from index 1.",
+      "definitions": "In ZMod p, the natural casts are equal exactly when their input values have the same residue modulo p. The term a is the finite Stirling sum.",
+      "dependencies": "The frozen target uses the two natural casts into Mathlib’s ZMod p. The fixed upstream theorem uses the same equality and index shift.",
+      "hypotheses": "Primality gives p ≥ 2, so p − 1 is positive and the natural-number shift agrees with the integer expression in the display.",
+      "nonvacuity": "The concrete instance p = 7 gives the shift 6 used in the original illustration, and the proposition extends to every prime.",
+      "quantifiers": "The displayed congruence has the same universally bound p and n as the preceding prose and the quantifiers in the Lean target.",
+      "scope_and_credit": "Bala supplied the periodicity conjecture and the modulo-7 illustration. The frozen statement takes period in the ordinary sense of a positive preserving shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes j = n and j = 0. The definition exists at n = 0, and the prime bound keeps natural subtraction p − 1 within positive shifts.",
+      "clause": "sum-domain-and-assumptions",
+      "conclusion": "Under those premises the same natural-valued sequence appears on both sides of the equality of p-residues at the shifted and initial indices.",
+      "definitions": "The inclusive j range in the frozen assumptions is Finset.range (n + 1). The sequence takes natural values before reduction to ZMod p.",
+      "dependencies": "The statement uses Mathlib’s finite sums and natural arithmetic for the sequence and ZMod for its congruence interpretation.",
+      "hypotheses": "Both language versions and the frozen assumptions specify prime p and require the congruence at all positive n. These are the exact Lean premises.",
+      "nonvacuity": "The finite sum has at least one indexed term for every natural n. The pair p = 2 and n = 1 realizes the theorem’s hypotheses.",
+      "quantifiers": "Definition and periodicity use different ranges for n. The definition covers all natural n, while the residue relation covers each n at least 1.",
+      "scope_and_credit": "The sum-domain conditions follow from the A338040 FORMULA and offset. The prime and positive-index requirements come from Bala’s COMMENTS paragraph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf470c2ce59850db3ccb3a0281012e7ccf6c0f16f027b4a55c1597270b76d607",
+  "repository": "lean4human/L4H-20261210-094117-BC85-bala-a338040-weighted-stirling-prime-period",
+  "reviewer_operation": "site-review-0DLcsoGkUOESK_7Hqc53eun_I2NUNycC002mxcs9BAg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A338040 supplies the sequence in its first FORMULA paragraph and asks one universally quantified question in the second COMMENTS paragraph. The frozen manuscript and target account for the complete finite sum, the prime and positive-index hypotheses, and preservation of the residue by p − 1 from index 1. The displayed modular example illustrates the same conjecture. NAME gives the exponential generating function, and the surrounding asymptotic statements are declarative context. The complete archived entry has no additional independently posed open question.",
+  "source_digest": "6f21f48ebdbb101ae06eb1e1437c5ac258b88528510952e15f0e79538b108829",
+  "target_id": "proposition"
+}
